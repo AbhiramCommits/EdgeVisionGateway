@@ -195,7 +195,7 @@ func TestDetectRejectsTinyFrame(t *testing.T) {
 }
 
 // TestEndToEndRecall runs the full pipeline on a synthetic sequence and asserts
-// the recall measured for this exact configuration (1.000 on this build) with
+// the recall measured for this exact configuration (1.000) with
 // headroom, so the test catches regressions without being flaky.
 func TestEndToEndRecall(t *testing.T) {
 	imgs, truths := GenerateSequence(7, 60, 320, 240, 4, 6)

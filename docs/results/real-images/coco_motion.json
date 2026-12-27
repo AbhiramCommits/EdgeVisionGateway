@@ -1,0 +1,58 @@
+{
+  "detector": "motion-v1",
+  "images": 500,
+  "iou_threshold": 0.5,
+  "operating_confidence": 0,
+  "ap_min_confidence": 0.01,
+  "per_class": {
+    "bicycle": {
+      "truth": 33,
+      "tp": 0,
+      "fp": 0,
+      "fn": 33,
+      "precision": 0,
+      "recall": 0,
+      "ap50": 0
+    },
+    "car": {
+      "truth": 142,
+      "tp": 0,
+      "fp": 0,
+      "fn": 142,
+      "precision": 0,
+      "recall": 0,
+      "ap50": 0
+    },
+    "person": {
+      "truth": 851,
+      "tp": 1,
+      "fp": 26,
+      "fn": 850,
+      "precision": 0.037037037037037035,
+      "recall": 0.0011750881316098707,
+      "ap50": 0.00016786973308712439
+    }
+  },
+  "map50": 0.00005595657769570813,
+  "all_classes_at_operating_point": {
+    "truth": 1026,
+    "tp": 1,
+    "fp": 26,
+    "fn": 1025,
+    "precision": 0.037037037037037035,
+    "recall": 0.0009746588693957114,
+    "ap50": 0.00005595657769570813
+  },
+  "boxes_only_ignoring_labels": {
+    "truth": 1026,
+    "tp": 2,
+    "fp": 199,
+    "fn": 1024,
+    "precision": 0.009950248756218905,
+    "recall": 0.001949317738791423,
+    "ap50": 0.0000599790073474284
+  },
+  "decode_p50_ms": 8.815,
+  "detect_p50_ms": 0.57,
+  "detect_p95_ms": 9.965
+}

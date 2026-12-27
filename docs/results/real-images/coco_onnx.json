@@ -1,0 +1,58 @@
+{
+  "detector": "onnx-yolov8",
+  "images": 500,
+  "iou_threshold": 0.5,
+  "operating_confidence": 0.25,
+  "ap_min_confidence": 0.01,
+  "per_class": {
+    "bicycle": {
+      "truth": 33,
+      "tp": 10,
+      "fp": 3,
+      "fn": 23,
+      "precision": 0.7692307692307693,
+      "recall": 0.30303030303030304,
+      "ap50": 0.4871752022487316
+    },
+    "car": {
+      "truth": 142,
+      "tp": 78,
+      "fp": 25,
+      "fn": 64,
+      "precision": 0.7572815533980582,
+      "recall": 0.5492957746478874,
+      "ap50": 0.6193364958361539
+    },
+    "person": {
+      "truth": 851,
+      "tp": 588,
+      "fp": 117,
+      "fn": 263,
+      "precision": 0.8340425531914893,
+      "recall": 0.690951821386604,
+      "ap50": 0.767019812239602
+    }
+  },
+  "map50": 0.6245105034414958,
+  "all_classes_at_operating_point": {
+    "truth": 1026,
+    "tp": 676,
+    "fp": 145,
+    "fn": 350,
+    "precision": 0.8233861144945189,
+    "recall": 0.6588693957115009,
+    "ap50": 0.6245105034414958
+  },
+  "boxes_only_ignoring_labels": {
+    "truth": 1026,
+    "tp": 678,
+    "fp": 143,
+    "fn": 348,
+    "precision": 0.8258221680876979,
+    "recall": 0.6608187134502924,
+    "ap50": 0.74422555588055
+  },
+  "decode_p50_ms": 8.786,
+  "detect_p50_ms": 121.041,
+  "detect_p95_ms": 123.952
+}

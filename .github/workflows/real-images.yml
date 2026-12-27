@@ -4,8 +4,6 @@ name: real-images
 # sustains. Started by hand, because it takes about half an hour.
 on:
   workflow_dispatch:
-  push:
-    branches: ["feat/real-image-results"]
 
 permissions:
   contents: read

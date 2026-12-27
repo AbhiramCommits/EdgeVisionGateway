@@ -75,7 +75,8 @@ frames, which is the normal background-subtraction bootstrap.
   confidence; each is greedily matched to the unmatched ground-truth box with
   the highest IoU. A match at `IoU >= threshold` is a TP, any other prediction
   is an FP, and any unmatched truth is an FN. Matching is **label-agnostic**
-  (boxes only); labels are still produced and used by the API.
+  (boxes only). `cmd/evalcoco` filters by class first, so its
+  per-class scores do check labels.
 - **`AveragePrecision(samples, iouThresh)`** — **all-point interpolated AP**
   (VOC2010+ style): predictions from all frames are pooled and sorted by
   confidence, precision is right-interpolated to the maximum precision at any
@@ -107,7 +108,7 @@ background-subtraction detector is designed for. It is **not** a claim about
 real-world imagery. The noise sweep (`docs/results/vision_eval_sweep.md`) is
 the more informative measurement: accuracy holds through sigma 32 (IoU falls to
 0.8807), degrades at sigma 48 (precision 0.9156, recall 0.9323) and collapses at
-sigma 64 (precision 0.0041), which is the honest operating limit of a
+sigma 64 (precision 0.0041), which is the limit of a
 fixed-threshold background model.
 
 Raw artefacts: `docs/results/vision_eval.json` and
@@ -150,8 +151,10 @@ The ONNX backend (`onnx.go`) expects a YOLOv8-style model: input
 runs the same NMS. `EVG_ONNXRUNTIME_LIB` is optional if the library is on the
 loader path.
 
-Verification status: `go build -tags onnx ./internal/vision/`
-compiles (exit 0), but no ONNX model or runtime shared library was installed,
-so the backend was **not executed** and no ONNX accuracy or latency numbers are
-claimed. Ingesting with `EVG_DETECTOR=onnx` on a default build logs a warning
-and uses `motion-v1`.
+Each session uses one thread, because every worker owns a session. Overlapping
+boxes are removed only within the same class.
+
+I first ran this backend for the [real-image results](results/real-images), with
+ONNX Runtime 1.31.1 on Linux. YOLOv8n reached mAP@0.5 0.62 on 500 COCO photos
+and took 121 ms a frame. `onnxruntime_go` 1.38 needs ONNX Runtime 1.31 or newer.
+On a default build, `EVG_DETECTOR=onnx` logs a warning and uses `motion-v1`.

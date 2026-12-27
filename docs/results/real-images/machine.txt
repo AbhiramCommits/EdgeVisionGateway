@@ -1,0 +1,6 @@
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+Thread(s) per core:                      2
+Mem:            15Gi       1.1Gi       8.5Gi       127Mi       6.5Gi        14Gi
+
+Exported from yolov8n.pt with Ultralytics 8.4.262 (sha256 of the ONNX file: 498512706cddc494b1a50c6168f83a16df91041327d0e7f0c320b5ad417d1597)
