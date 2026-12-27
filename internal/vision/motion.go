@@ -604,3 +604,23 @@ func NonMaxSuppression(dets []Detection, iouThresh float64) []Detection {
 	}
 	return keep
 }
+
+// NonMaxSuppressionPerLabel suppresses overlaps only between boxes with the
+// same label, so a person on a bicycle keeps both boxes.
+func NonMaxSuppressionPerLabel(dets []Detection, iouThresh float64) []Detection {
+	byLabel := make(map[string][]Detection)
+	for _, d := range dets {
+		byLabel[d.Label] = append(byLabel[d.Label], d)
+	}
+	keep := make([]Detection, 0, len(dets))
+	for _, group := range byLabel {
+		keep = append(keep, NonMaxSuppression(group, iouThresh)...)
+	}
+	sort.SliceStable(keep, func(i, j int) bool {
+		if keep[i].Confidence != keep[j].Confidence {
+			return keep[i].Confidence > keep[j].Confidence
+		}
+		return keep[i].Label < keep[j].Label
+	})
+	return keep
+}

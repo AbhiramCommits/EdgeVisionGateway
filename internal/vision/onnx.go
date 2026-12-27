@@ -48,6 +48,9 @@ type ONNXDetector struct {
 	iouThresh  float64
 }
 
+// SetConfidence changes the lowest score that Detect returns.
+func (d *ONNXDetector) SetConfidence(t float32) { d.confThresh = t }
+
 // newONNXDetector loads modelPath and prepares the runtime session.
 func newONNXDetector(modelPath string) (Detector, error) {
 	if modelPath == "" {
@@ -78,9 +81,7 @@ func newONNXDetector(modelPath string) (Detector, error) {
 		_ = input.Destroy()
 		return nil, fmt.Errorf("vision: allocate onnx output: %w", err)
 	}
-	session, err := ort.NewAdvancedSession(modelPath,
-		[]string{"images"}, []string{"output0"},
-		[]ort.Value{input}, []ort.Value{output}, nil)
+	session, err := newSingleThreadSession(modelPath, input, output)
 	if err != nil {
 		_ = input.Destroy()
 		_ = output.Destroy()
@@ -94,6 +95,25 @@ func newONNXDetector(modelPath string) (Detector, error) {
 		confThresh: 0.25,
 		iouThresh:  0.45,
 	}, nil
+}
+
+// newSingleThreadSession gives each session one thread. Every worker owns a
+// session, so the default of one thread per core would oversubscribe the CPU.
+func newSingleThreadSession(modelPath string, input, output ort.Value) (*ort.AdvancedSession, error) {
+	opts, err := ort.NewSessionOptions()
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = opts.Destroy() }()
+	if err := opts.SetIntraOpNumThreads(1); err != nil {
+		return nil, err
+	}
+	if err := opts.SetInterOpNumThreads(1); err != nil {
+		return nil, err
+	}
+	return ort.NewAdvancedSession(modelPath,
+		[]string{"images"}, []string{"output0"},
+		[]ort.Value{input}, []ort.Value{output}, opts)
 }
 
 // Name implements Detector.
@@ -156,7 +176,7 @@ func (d *ONNXDetector) Detect(img image.Image) ([]Detection, error) {
 			Box:        Box{X: int(math.Round(x1)), Y: int(math.Round(y1)), W: bw, H: bh},
 		})
 	}
-	return NonMaxSuppression(candidates, d.iouThresh), nil
+	return NonMaxSuppressionPerLabel(candidates, d.iouThresh), nil
 }
 
 // letterbox resizes img preserving aspect ratio into a 114-grey padded

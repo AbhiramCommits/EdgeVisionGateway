@@ -1,0 +1,63 @@
+name: real-images
+
+# Scores both detectors on COCO images and measures how many cameras each one
+# sustains. Started by hand, because it takes about half an hour.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["feat/real-image-results"]
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EVG_ONNX_MODEL: ${{ github.workspace }}/yolov8n.onnx
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Export the model and find ONNX Runtime
+        run: |
+          python -m venv /tmp/ort && /tmp/ort/bin/pip install -q onnxruntime==1.31.1
+          lib=$(find /tmp/ort -name 'libonnxruntime.so*' | head -1)
+          test -n "$lib"
+          echo "EVG_ONNXRUNTIME_LIB=$lib" >> "$GITHUB_ENV"
+          python -m venv /tmp/yolo
+          /tmp/yolo/bin/pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision
+          /tmp/yolo/bin/pip install -q ultralytics onnx onnxslim onnxruntime
+          /tmp/yolo/bin/yolo export model=yolov8n.pt format=onnx imgsz=640 opset=17
+          sha256sum yolov8n.onnx yolov8n.pt
+      - name: Download the images
+        run: python scripts/coco_subset.py data/coco
+      - name: Build
+        run: |
+          mkdir -p bin results
+          go build -tags onnx -o bin/ ./cmd/gateway ./cmd/loadgen ./cmd/evalcoco
+      - name: Accuracy
+        run: |
+          bin/evalcoco -detector onnx -model "$EVG_ONNX_MODEL" -out results/coco_onnx.json
+          bin/evalcoco -detector motion -out results/coco_motion.json
+      - name: Capacity
+        run: |
+          docker compose up -d --wait
+          python scripts/capacity.py onnx data/coco/load results/capacity_onnx.json
+          python scripts/capacity.py motion data/coco/load results/capacity_motion.json
+      - name: Record the machine
+        if: always()
+        run: |
+          mkdir -p results
+          { lscpu | grep -E '^(Model name|CPU\(s\)|Thread)'; free -h | sed -n 2p; } | tee results/machine.txt
+          tail -20 gateway.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-images
+          path: results/
