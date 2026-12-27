@@ -1,6 +1,6 @@
 # Local CI-equivalent run
 
-Everything below is real output from this machine (see
+Everything below is output from my Mac (see
 `docs/ENVIRONMENT.md`). GitHub Actions (`ci.yml`) runs the same commands on
 `ubuntu-latest` with `go-version-file: go.mod` (Go 1.23).
 

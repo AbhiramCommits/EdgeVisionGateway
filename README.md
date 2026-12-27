@@ -9,7 +9,7 @@ overload: admission control, explicit load shedding with `429`/`Retry-After`,
 per-device HMAC auth, graceful drain on shutdown, and a measured autoscaling
 story based on queue depth.
 
-**Measured headline numbers from this build** (details below):
+**Headline numbers I measured on an Apple M3** (details below):
 **1,008 frames/sec processed** at 640x480 on 8 cores,
 **p50 2.0 s / p95 2.5 s / p99 2.5 s** server-side latency at saturation,
 **3.3% shed** at ~1,000 offered fps, **78.7% shed** under a 5x burst with the
@@ -99,8 +99,8 @@ worker constructs its own detector; all intermediate images are reused, giving
 
 ## How to run
 
-Prerequisites: Go 1.23+ (this build was compiled and tested with Go 1.27.1 and
-also verified inside `golang:1.23-alpine`), Docker with Compose, `make`.
+Prerequisites: Go 1.23+ (I compiled and tested with Go 1.27.1 and also
+checked it inside `golang:1.23-alpine`), Docker with Compose, `make`.
 
 ```sh
 docker compose up -d            # Postgres 16 + Redis 7, both healthchecked
@@ -142,7 +142,7 @@ curl -s "http://localhost:8080/v1/devices/cam-1/detections?from=$FROM&to=$TO" \
   -H "Authorization: Bearer $TOKEN"
 ```
 
-Real response captured from this build:
+A response I captured from the running gateway:
 
 ```json
 {"detections":[{"device_id":"cam-1","frame_id":"demo-frame-1","captured_at":"2026-11-18T01:46:27Z","label":"object","confidence":0.708984375,"x":81,"y":157,"w":66,"h":44},{"device_id":"cam-1","frame_id":"demo-frame-1","captured_at":"2026-11-18T01:46:27Z","label":"object","confidence":0.708984375,"x":146,"y":395,"w":66,"h":44},{"device_id":"cam-1","frame_id":"demo-frame-1","captured_at":"2026-11-18T01:46:27Z","label":"person","confidence":0.6328125,"x":35,"y":33,"w":36,"h":72},{"device_id":"cam-1","frame_id":"demo-frame-1","captured_at":"2026-11-18T01:46:27Z","label":"person","confidence":0.6328125,"x":127,"y":260,"w":36,"h":72}],"source":"cache"}
@@ -351,7 +351,7 @@ testdata/        demo-empty.jpg, demo-objects.jpg
   production cluster was touched. Queue-depth HPA needs a Prometheus Adapter;
   the CPU fallback is committed and documented.
 - **Security hardening.** TLS/mTLS, per-route authorization, token rotation and
-  a real secret manager are out of scope for this build; the committed secret is
+  a real secret manager are out of scope; the committed secret is
   an example. Device tokens are static HMACs.
 - **Retention.** Daily partitions are created on startup, but an automated
   partition-drop job and `pg_partman`-style maintenance are not included.

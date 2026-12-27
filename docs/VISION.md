@@ -150,7 +150,7 @@ The ONNX backend (`onnx.go`) expects a YOLOv8-style model: input
 runs the same NMS. `EVG_ONNXRUNTIME_LIB` is optional if the library is on the
 loader path.
 
-Verification status in this build: `go build -tags onnx ./internal/vision/`
+Verification status: `go build -tags onnx ./internal/vision/`
 compiles (exit 0), but no ONNX model or runtime shared library was installed,
 so the backend was **not executed** and no ONNX accuracy or latency numbers are
 claimed. Ingesting with `EVG_DETECTOR=onnx` on a default build logs a warning

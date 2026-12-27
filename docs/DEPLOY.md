@@ -2,7 +2,7 @@
 
 Three paths are supported: local Docker Compose (default for development and
 benchmarks), Kubernetes via Kustomize, and Kubernetes via Terraform. Terraform
-and the manifests were validated in this build; neither was applied to a
+and the manifests were validated locally; neither was applied to a
 production cluster.
 
 ## 1. Local Docker Compose
@@ -45,7 +45,7 @@ Service, gateway Deployment (2 replicas), ClusterIP Service (REST + gRPC), and
 the queue-depth HPA. `hpa-cpu.yaml` is an alternative that is deliberately not
 listed in `kustomization.yaml`.
 
-Validation performed in this build:
+Validation I ran:
 
 ```console
 $ kubectl apply --dry-run=client -k deploy/k8s
@@ -83,7 +83,7 @@ terraform validate
 # terraform apply -var image_tag=<tag> -var postgres_dsn=... -var device_secret=...
 ```
 
-Real output from this build:
+Output:
 
 ```console
 $ terraform fmt -check
