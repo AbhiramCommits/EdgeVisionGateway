@@ -64,6 +64,7 @@ type options struct {
 	out             string
 	scenario        string
 	workers         int
+	framesDir       string
 	queryTimeout    time.Duration
 }
 
@@ -140,6 +141,7 @@ func main() {
 	flag.StringVar(&o.scenario, "scenario", "adhoc", "scenario label stored in the report")
 	flag.IntVar(&o.workers, "gateway-workers", 0, "gateway worker count (recorded only, for the report)")
 	flag.DurationVar(&o.queryTimeout, "query-timeout", 5*time.Second, "max wait for a sampled frame to become queryable")
+	flag.StringVar(&o.framesDir, "frames-dir", "", "send the JPEGs in this folder instead of synthetic frames")
 	flag.Parse()
 
 	if err := run(o); err != nil {
@@ -166,7 +168,12 @@ func run(o options) error {
 	if err != nil {
 		return err
 	}
-	frames, err := buildFramePool(width, height, o.seed)
+	var frames [][]byte
+	if o.framesDir != "" {
+		frames, err = loadFramePool(o.framesDir)
+	} else {
+		frames, err = buildFramePool(width, height, o.seed)
+	}
 	if err != nil {
 		return err
 	}
@@ -503,6 +510,25 @@ func buildFramePool(width, height int, seed int64) ([][]byte, error) {
 			return nil, fmt.Errorf("encode frame: %w", err)
 		}
 		out = append(out, buf.Bytes())
+	}
+	return out, nil
+}
+
+func loadFramePool(dir string) ([][]byte, error) {
+	paths, err := filepath.Glob(filepath.Join(dir, "*.jpg"))
+	if err != nil {
+		return nil, err
+	}
+	if len(paths) == 0 {
+		return nil, fmt.Errorf("no .jpg files in %s", dir)
+	}
+	out := make([][]byte, 0, len(paths))
+	for _, p := range paths {
+		b, err := os.ReadFile(p)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, b)
 	}
 	return out, nil
 }

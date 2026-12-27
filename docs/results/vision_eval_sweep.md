@@ -32,6 +32,6 @@ Raw per-run artefacts: `docs/results/vision_eval_noise0.json`, `..._noise4.json`
   boundaries; AP@0.5 stays at 1.0000 because every box is still matched.
 - Sigma 48 is the knee: precision 0.9156 / recall 0.9323 / IoU 0.6446. Noise blobs survive morphology
   and merge with objects, enlarging boxes and creating false components.
-- At sigma 64 the frame is dominated by noise (precision 0.0016); the fixed 30/255 threshold and
-  250-pixel minimum area are no longer viable. This is the honest operating limit of a fixed-threshold
-  background model, not a result to hide.
+- At sigma 64 the frame is dominated by noise (precision 0.0041); the fixed 30/255 threshold and
+  250-pixel minimum area are no longer viable. That is the limit of a fixed-threshold
+  background model.

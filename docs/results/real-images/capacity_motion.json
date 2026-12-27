@@ -1,0 +1,142 @@
+{
+  "detector": "motion-v1",
+  "target": "p95 <= 500 ms from accepted to stored, <= 1% lost",
+  "fps_per_camera": 1,
+  "workers": 4,
+  "frames_in_pool": 100,
+  "cameras_sustained": 108,
+  "final_run": {
+    "cameras": 108,
+    "seconds": 90,
+    "sent": 9513,
+    "sent_fps": 104.5,
+    "processed": 9513,
+    "lost": 0,
+    "p50_ms": 73.3,
+    "p95_ms": 315.6,
+    "p99_ms": 435.0,
+    "ok": true
+  },
+  "probes": [
+    {
+      "cameras": 8,
+      "seconds": 30,
+      "sent": 230,
+      "sent_fps": 7.4,
+      "processed": 230,
+      "lost": 0,
+      "p50_ms": 20.8,
+      "p95_ms": 28.3,
+      "p99_ms": 32.3,
+      "ok": true
+    },
+    {
+      "cameras": 16,
+      "seconds": 30,
+      "sent": 461,
+      "sent_fps": 14.9,
+      "processed": 461,
+      "lost": 0,
+      "p50_ms": 21.2,
+      "p95_ms": 29.1,
+      "p99_ms": 32.9,
+      "ok": true
+    },
+    {
+      "cameras": 32,
+      "seconds": 30,
+      "sent": 925,
+      "sent_fps": 29.9,
+      "processed": 925,
+      "lost": 0,
+      "p50_ms": 22.4,
+      "p95_ms": 34.8,
+      "p99_ms": 40.4,
+      "ok": true
+    },
+    {
+      "cameras": 64,
+      "seconds": 30,
+      "sent": 1848,
+      "sent_fps": 59.6,
+      "processed": 1848,
+      "lost": 0,
+      "p50_ms": 27.7,
+      "p95_ms": 49.1,
+      "p99_ms": 76.7,
+      "ok": true
+    },
+    {
+      "cameras": 128,
+      "seconds": 30,
+      "sent": 3663,
+      "sent_fps": 117.8,
+      "processed": 3663,
+      "lost": 0,
+      "p50_ms": 2449.6,
+      "p95_ms": 4209.3,
+      "p99_ms": 4673.5,
+      "ok": false
+    },
+    {
+      "cameras": 96,
+      "seconds": 30,
+      "sent": 2763,
+      "sent_fps": 88.9,
+      "processed": 2763,
+      "lost": 0,
+      "p50_ms": 39.1,
+      "p95_ms": 116.6,
+      "p99_ms": 186.2,
+      "ok": true
+    },
+    {
+      "cameras": 112,
+      "seconds": 30,
+      "sent": 3206,
+      "sent_fps": 103.1,
+      "processed": 3206,
+      "lost": 0,
+      "p50_ms": 458.9,
+      "p95_ms": 615.4,
+      "p99_ms": 698.6,
+      "ok": false
+    },
+    {
+      "cameras": 104,
+      "seconds": 30,
+      "sent": 2987,
+      "sent_fps": 96.3,
+      "processed": 2987,
+      "lost": 0,
+      "p50_ms": 53.3,
+      "p95_ms": 158.6,
+      "p99_ms": 233.2,
+      "ok": true
+    },
+    {
+      "cameras": 108,
+      "seconds": 30,
+      "sent": 3097,
+      "sent_fps": 99.8,
+      "processed": 3097,
+      "lost": 0,
+      "p50_ms": 105.0,
+      "p95_ms": 348.5,
+      "p99_ms": 425.5,
+      "ok": true
+    },
+    {
+      "cameras": 108,
+      "seconds": 90,
+      "sent": 9513,
+      "sent_fps": 104.5,
+      "processed": 9513,
+      "lost": 0,
+      "p50_ms": 73.3,
+      "p95_ms": 315.6,
+      "p99_ms": 435.0,
+      "ok": true
+    }
+  ]
+}

@@ -141,3 +141,25 @@ func AveragePrecision(all []Sample, iouThresh float64) float64 {
 	}
 	return ap
 }
+
+// ForLabel keeps only the detections with the given label.
+func ForLabel(dets []Detection, label string) []Detection {
+	out := make([]Detection, 0, len(dets))
+	for _, d := range dets {
+		if d.Label == label {
+			out = append(out, d)
+		}
+	}
+	return out
+}
+
+// AboveConfidence keeps only the detections scoring at least minConf.
+func AboveConfidence(dets []Detection, minConf float64) []Detection {
+	out := make([]Detection, 0, len(dets))
+	for _, d := range dets {
+		if d.Confidence >= minConf {
+			out = append(out, d)
+		}
+	}
+	return out
+}

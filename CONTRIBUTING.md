@@ -31,7 +31,7 @@ need `protoc`.
 - `make lint && make test && make build` must pass with no containers running.
 - Integration tests (`make test-integration`) must pass with compose up.
 - New exported symbols in `internal/` need doc comments.
-- Keep benchmarks honest: if you change the detector, queue, worker or storage
+- If you change the detector, queue, worker or storage
   path, rerun `make bench` and update `docs/results/benchmark.md` (and the README
   results section) from the generated files. Do not hand-edit measured numbers.
 - Add tests behind `//go:build integration` for anything that needs services.

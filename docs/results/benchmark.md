@@ -85,8 +85,8 @@ Fixed offered load: 2,000 devices x 1 fps = 2,000 fps, 30 s per run; only `EVG_W
   therefore includes time spent waiting behind other frames in the bounded queue.
 - E2E read-backs sample every 50th device and 1 frame in 5 from those devices, with at
   most 16 concurrent pollers at a 100 ms interval. That caps read-back load at ~160
-  queries/s; the small sample counts (40-130) are the honest
-  consequence, so treat the p99 columns as indicative rather than exact.
+  queries/s; the small sample counts (40-130) follow
+  from that, so treat the p99 columns as indicative rather than exact.
 - The load generator is not infinitely fast: at the 10,000 fps burst
   target it actually attempted 3,503 fps on average (CPU-bound client),
   which is still 3.5x the measured per-instance capacity.

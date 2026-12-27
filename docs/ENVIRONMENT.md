@@ -1,7 +1,7 @@
 # Environment
 
-Every performance and accuracy number in this repository was measured on the
-machine described below. These values were captured with:
+Every number outside `docs/results/real-images` was measured on the machine
+described below. The real-image results ran on GitHub Actions (`machine.txt` there). These values were captured with:
 
 ```sh
 go version
@@ -29,7 +29,7 @@ $ go version
 go version go1.27.1 darwin/arm64
 
 $ uname -a
-Darwin Abhirams-MacBook-Air.local 27.2.0 Darwin Kernel Version 27.2.0: Wed Oct 14 23:43:44 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8122 arm64
+Darwin macbook-air 27.2.0 Darwin Kernel Version 27.2.0: Wed Oct 14 23:43:44 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8122 arm64
 
 $ sysctl -n hw.ncpu
 8

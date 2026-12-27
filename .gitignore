@@ -32,3 +32,8 @@ crash.log
 
 # Go test binaries
 *.test
+
+# COCO images and models downloaded for the real-image results
+data/
+*.onnx
+*.pt

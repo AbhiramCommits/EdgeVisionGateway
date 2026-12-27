@@ -37,8 +37,8 @@ up:
 	docker compose up -d
 	@echo "waiting for health..."
 	@for i in $$(seq 1 60); do \
-		p=$(docker inspect -f '{{.State.Health.Status}}' evg-postgres 2>/dev/null || echo starting); \
-		r=$(docker inspect -f '{{.State.Health.Status}}' evg-redis 2>/dev/null || echo starting); \
+		p=$$(docker inspect -f '{{.State.Health.Status}}' evg-postgres 2>/dev/null || echo starting); \
+		r=$$(docker inspect -f '{{.State.Health.Status}}' evg-redis 2>/dev/null || echo starting); \
 		if [ "$$p" = "healthy" ] && [ "$$r" = "healthy" ]; then echo "postgres=$$p redis=$$r"; exit 0; fi; \
 		sleep 1; \
 	done; echo "services did not become healthy in time"; docker compose ps; exit 1

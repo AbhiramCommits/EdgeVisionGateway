@@ -129,3 +129,26 @@ func TestAveragePrecisionNoPredictions(t *testing.T) {
 		t.Errorf("AP without predictions = %v, want 0", got)
 	}
 }
+
+func TestPerLabelSuppressionKeepsOverlappingClasses(t *testing.T) {
+	box := Box{X: 10, Y: 10, W: 50, H: 50}
+	dets := []Detection{
+		{Label: "person", Confidence: 0.9, Box: box},
+		{Label: "bicycle", Confidence: 0.8, Box: box},
+		{Label: "person", Confidence: 0.7, Box: box},
+	}
+	got := NonMaxSuppressionPerLabel(dets, 0.45)
+	if len(got) != 2 || got[0].Label != "person" || got[1].Label != "bicycle" {
+		t.Fatalf("want the best person and the bicycle, got %+v", got)
+	}
+}
+
+func TestLabelAndConfidenceFilters(t *testing.T) {
+	dets := []Detection{{Label: "car", Confidence: 0.3}, {Label: "person", Confidence: 0.2}}
+	if got := ForLabel(dets, "car"); len(got) != 1 || got[0].Label != "car" {
+		t.Fatalf("ForLabel: %+v", got)
+	}
+	if got := AboveConfidence(dets, 0.25); len(got) != 1 || got[0].Label != "car" {
+		t.Fatalf("AboveConfidence: %+v", got)
+	}
+}
